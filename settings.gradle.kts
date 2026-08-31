@@ -34,6 +34,57 @@ helper {
 
 rootProject.name = "Mods"
 
+data class ModRepo(val name: String, val url: String)
+
+val modRepos =
+    listOf(
+        ModRepo("candlelight", "https://github.com/FrozenBlock/candlelight.git"),
+        ModRepo("ChaosHypercubed", "https://github.com/FrozenBlock/ChaosHypercubed.git"),
+        ModRepo("Configurable-Everything", "https://github.com/FrozenBlock/Configurable-Everything.git"),
+        ModRepo("Fabric-Kotlin-Extensions", "https://github.com/FrozenBlock/Fabric-Kotlin-Extensions.git"),
+        ModRepo("FreezeFrame", "https://github.com/FrozenBlock/FreezeFrame.git"),
+        ModRepo("FrozenLib", "https://github.com/FrozenBlock/FrozenLib.git"),
+        ModRepo("Glowtone", "https://github.com/FrozenBlock/Glowtone.git"),
+        ModRepo("GradleHelper", "https://github.com/FrozenBlock/GradleHelper.git"),
+        ModRepo("LunaSlimes", "https://github.com/AViewFromTheTop/LunaSlimes.git"),
+        ModRepo("NetherierNether", "https://github.com/FrozenBlock/NetherierNether.git"),
+        ModRepo("ParticleTweaks", "https://github.com/AViewFromTheTop/ParticleTweaks.git"),
+        ModRepo("PushierPistons", "https://github.com/FrozenBlock/PushierPistons.git"),
+        ModRepo("SimpleCopperPipesMC", "https://github.com/AViewFromTheTop/SimpleCopperPipesMC.git"),
+        ModRepo("SpringierLife", "https://github.com/FrozenBlock/SpringierLife.git"),
+        ModRepo("The-Copperier-Age", "https://github.com/FrozenBlock/The-Copperier-Age.git"),
+        ModRepo("TrailierTales", "https://github.com/FrozenBlock/TrailierTales.git"),
+        ModRepo("WilderWild", "https://github.com/FrozenBlock/WilderWild.git"),
+    )
+
+fun cloneMissingMods() {
+    for (repo in modRepos) {
+        val dest = File("../${repo.name}")
+        if (dest.exists()) continue
+
+        println("Cloning ${repo.name} (missing at ${dest.path})...")
+        val process =
+            ProcessBuilder("git", "clone", repo.url, dest.path)
+                .redirectOutput(ProcessBuilder.Redirect.INHERIT)
+                .redirectError(ProcessBuilder.Redirect.INHERIT)
+                .start()
+        val exitCode = process.waitFor()
+        if (exitCode != 0) {
+            println("Warning: failed to clone ${repo.name} (git exited $exitCode)")
+        }
+    }
+}
+
+cloneMissingMods()
+
+gradle.rootProject {
+    tasks.register("cloneMods") {
+        group = "mods"
+        description = "Clones any of our mods that are missing as siblings of this directory"
+        doLast { cloneMissingMods() }
+    }
+}
+
 include("launcher-fabric")
 project(":launcher-fabric").projectDir = file("launcher/fabric")
 include("launcher-neoforge")
