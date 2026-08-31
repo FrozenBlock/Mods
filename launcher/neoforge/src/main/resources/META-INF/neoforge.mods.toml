@@ -6,6 +6,7 @@ license="All rights reserved"
     modId="${mod_id}"
     version="${mod_version}"
     displayName="Mods Launcher"
+    logoFile="assets/mods_launcher/icon.png"
     authors="FrozenBlock"
     description='''
 Empty shell mod pulling in every local mod as a runtime dependency.

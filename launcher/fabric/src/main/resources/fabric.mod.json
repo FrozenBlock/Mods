@@ -7,6 +7,7 @@
   "authors": [
     "FrozenBlock"
   ],
+  "icon": "assets/mods_launcher/icon.png",
   "environment": "*",
   "depends": {
     "fabricloader": "*",
