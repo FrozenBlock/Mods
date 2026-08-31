@@ -1,0 +1,26 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="All rights reserved"
+
+[[mods]]
+    modId="${mod_id}"
+    version="${mod_version}"
+    displayName="Mods Launcher"
+    authors="FrozenBlock"
+    description='''
+Empty shell mod pulling in every local mod as a runtime dependency.
+    '''
+
+[[dependencies.mods_launcher]]
+    modId="neoforge"
+    type="required"
+    versionRange="[~26.2-,)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.mods_launcher]]
+    modId="minecraft"
+    type="required"
+    versionRange="[~26.2-,)"
+    ordering="NONE"
+    side="BOTH"

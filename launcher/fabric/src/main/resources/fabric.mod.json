@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "id": "${mod_id}",
+  "version": "${version}",
+  "name": "Mods Launcher",
+  "description": "Empty shell mod pulling in every local mod as a runtime dependency.",
+  "authors": [
+    "FrozenBlock"
+  ],
+  "environment": "*",
+  "depends": {
+    "fabricloader": "*",
+    "minecraft": "${minecraft_version}",
+    "java": ">=25"
+  }
+}
