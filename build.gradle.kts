@@ -77,3 +77,9 @@ subprojects {
         mavenCentral()
     }
 }
+
+tasks.register("collectModJars") {
+    group = "mods"
+    description = "Builds every enabled mod for Fabric and NeoForge and copies the resulting jars into build/modJars"
+    dependsOn(":launcher-fabric:collectModJars", ":launcher-neoforge:collectModJars")
+}
